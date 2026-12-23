@@ -75,7 +75,7 @@ This project is designed for artists and creators interested in:
 
 
 > #### ⚠️ **Important detail for users**
-> The firmware contains the web pages and the default configuration and settings of the device (`puara_defaults.h`). The values saved from the web pages or the serial port stay on the device after a firmware upload, and they take precedence over the defaults. To return a device to its defaults, send `factoryreset` in the serial monitor (see [Configuration and Settings](https://puara.github.io/puara-module/storage.html)).
+> The firmware contains the web pages and the default configuration and settings of the device (`puara_defaults.h`). The values saved from the web pages or the serial port stay on the device after a firmware upload, and they take precedence over the defaults. To return a device to its defaults, send `/*/factoryreset` in the serial monitor (see [Control over USB](https://puara.github.io/puara-module/usb_control.html)).
 >
 > **Updating from 1.x**: A device updated from version 1.x does not read its old filesystem. It starts with the defaults of its sketch, so enter its network and settings again. To update your own sketches, follow [Updating a Project That Used a Filesystem](https://puara.github.io/puara-module/storage.html#updating-a-project-that-used-a-filesystem).
 
