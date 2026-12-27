@@ -39,7 +39,7 @@ This project is designed for artists and creators interested in:
  The IDE still compares the size of the sketch with the limit of the scheme selected in the menu, so select `Tools/Partition Scheme/Minimal SPIFFS` or another option with a larger application.
  Some boards do not have this option (for example the XIAO ESP32-S3, whose default scheme already allows more than 3 MB).
 
- ⚠️ OSC and BLE Arduino Libraries: Some templates will require the installation of CNMAT's `OSC` or the `NimBLE-Arduino` library. You can get these directly through the library manager in Arduino 2.0 IDE.
+ ⚠️ OSC and BLE Arduino Libraries: Some templates require CNMAT's `OSC` or the `NimBLE-Arduino` library. The library manager of the Arduino 2.0 IDE offers to install them with `puara-module`, and you can also install them separately.
 
 ---
 
@@ -117,6 +117,12 @@ Once the web server is running, you can access it in two ways:
 2. **Via mDNS Hostname**: If mDNS is enabled, you can access the device using its hostname (e.g., `http://your-device-name.local`). The default configuration enables mDNS with the name Puara_001, and the browser reaches the device at `puara_001.local`. 
 
 By default, anyone on the same network can open these pages. To protect them with the access point password of the device, call `puara.require_web_password();` before `puara.start();` (see [Password Protection](https://puara.github.io/puara-module/web.html#password-protection)).
+
+### 3. Updating the Firmware from the Browser
+
+A device can receive a new firmware from its web page, without a USB cable. The updates are off by default. To allow them, call `puara.allow_web_updates();` before `puara.start();`, choose your own access point password, and upload the sketch once with a USB cable. The steps are in [Updates over the Network](https://puara.github.io/puara-module/updates.html).
+
+### 4. Using the Saved Values in the Sketch
 
 Using the web browser, users can modify variables that keep their value after reboot/shutdown of device without needing to rebuild/upload their program.
 Access these values in the program by using:
